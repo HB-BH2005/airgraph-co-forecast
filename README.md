@@ -1,6 +1,3 @@
-Here is the improved README, ready to copy directly into your `README.md` file:
-
-
 # airgraph-co-forecast
 
 **Système intelligent de surveillance, d’analyse et de prévision de la qualité de l’air fondé sur un graphe de connaissances**
