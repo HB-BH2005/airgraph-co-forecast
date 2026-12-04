@@ -1,0 +1,45 @@
+colonne,role,famille,description,part_manquante_pct
+timestamp,identifiant,temps,Horodatage t de la mesure (pas horaire strict),0.0
+target_timestamp,identifiant,temps,Horodatage t+1 visé par la cible,0.1
+target_co_t1,cible,cible,"CO de référence à l'heure suivante, CO(t+1) (mg/m³) ; jamais imputé",2.1
+co_gt,variable explicative,référence,CO de référence à t (mg/m³),0.7
+pt08_s1_co,variable explicative,capteur,"Capteur oxyde d'étain, réponse brute à t",5.1
+c6h6_gt,variable explicative,référence,Benzène de référence à t (µg/m³),5.1
+pt08_s2_nmhc,variable explicative,capteur,"Capteur titane, réponse brute à t",5.1
+nox_gt,variable explicative,référence,NOx de référence à t (ppb),0.1
+pt08_s3_nox,variable explicative,capteur,"Capteur oxyde de tungstène (NOx), réponse brute à t",5.1
+no2_gt,variable explicative,référence,NO2 de référence à t (µg/m³),0.1
+pt08_s4_no2,variable explicative,capteur,"Capteur oxyde de tungstène (NO2), réponse brute à t",5.1
+pt08_s5_o3,variable explicative,capteur,"Capteur oxyde d'indium (O3), réponse brute à t",5.1
+temperature,variable explicative,météo,Température à t (°C),5.1
+relative_humidity,variable explicative,météo,Humidité relative à t (%),5.1
+absolute_humidity,variable explicative,météo,Humidité absolue à t (g/m³),5.1
+co_gt_lag1,variable explicative,retard,co_gt décalé de 1 h (valeur à t-1),0.7
+co_gt_lag2,variable explicative,retard,co_gt décalé de 2 h (valeur à t-2),0.8
+co_gt_lag3,variable explicative,retard,co_gt décalé de 3 h (valeur à t-3),0.9
+co_gt_lag24,variable explicative,retard,co_gt décalé de 24 h (valeur à t-24),2.3
+nox_gt_lag1,variable explicative,retard,nox_gt décalé de 1 h (valeur à t-1),0.1
+nox_gt_lag2,variable explicative,retard,nox_gt décalé de 2 h (valeur à t-2),0.2
+no2_gt_lag1,variable explicative,retard,no2_gt décalé de 1 h (valeur à t-1),0.1
+no2_gt_lag2,variable explicative,retard,no2_gt décalé de 2 h (valeur à t-2),0.2
+c6h6_gt_lag1,variable explicative,retard,c6h6_gt décalé de 1 h (valeur à t-1),5.1
+c6h6_gt_lag2,variable explicative,retard,c6h6_gt décalé de 2 h (valeur à t-2),5.2
+co_gt_roll3_mean,variable explicative,fenêtre glissante,moyenne de co_gt sur les 3 heures précédant t,1.1
+co_gt_roll24_mean,variable explicative,fenêtre glissante,moyenne de co_gt sur les 24 heures précédant t,5.1
+co_gt_roll3_std,variable explicative,fenêtre glissante,écart-type de co_gt sur les 3 heures précédant t,1.1
+co_gt_roll24_max,variable explicative,fenêtre glissante,maximum de co_gt sur les 24 heures précédant t,5.1
+c6h6_gt_roll3_mean,variable explicative,fenêtre glissante,moyenne de c6h6_gt sur les 3 heures précédant t,5.4
+no2_gt_roll3_mean,variable explicative,fenêtre glissante,moyenne de no2_gt sur les 3 heures précédant t,0.3
+co_gt_diff1,variable explicative,tendance,Variation de co_gt entre t-1 et t,0.9
+pt08_s1_co_diff1,variable explicative,tendance,Variation de pt08_s1_co entre t-1 et t,5.2
+temperature_diff1,variable explicative,tendance,Variation de temperature entre t-1 et t,5.2
+hour,variable explicative,calendaire,Heure du jour (0-23),0.0
+dayofweek,variable explicative,calendaire,Jour de la semaine (0 = lundi),0.0
+is_weekend,variable explicative,calendaire,1 si samedi ou dimanche,0.0
+is_rush_hour,variable explicative,calendaire,"1 si heure de pointe (7-9 h, 17-20 h)",0.0
+hour_sin,variable explicative,calendaire,"Heure, codage cyclique (sinus)",0.0
+hour_cos,variable explicative,calendaire,"Heure, codage cyclique (cosinus)",0.0
+dow_sin,variable explicative,calendaire,"Jour de semaine, codage cyclique (sinus)",0.0
+dow_cos,variable explicative,calendaire,"Jour de semaine, codage cyclique (cosinus)",0.0
+imputed_count,contrôle,qualité,Nombre de valeurs interpolées dans la ligne (trous ≤ 3 h),0.0
+is_model_ready,contrôle,qualité,True si toutes les variables explicatives et la cible sont présentes,0.0
