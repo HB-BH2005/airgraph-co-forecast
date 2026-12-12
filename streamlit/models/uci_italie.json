@@ -1,0 +1,829 @@
+{
+  "name": "uci_italie",
+  "created_at": "2026-12-12T21:54:57",
+  "target": "co_gt",
+  "target_description": "co_gt au pas de temps suivant (1 heure)",
+  "freq": "h",
+  "zone": null,
+  "exog": [
+    "pt08_s1_co",
+    "c6h6_gt",
+    "pt08_s2_nmhc",
+    "pt08_s3_nox",
+    "pt08_s4_no2",
+    "pt08_s5_o3",
+    "temperature",
+    "relative_humidity",
+    "absolute_humidity",
+    "nox_gt",
+    "no2_gt"
+  ],
+  "raw_columns": [
+    "co_gt",
+    "pt08_s1_co",
+    "c6h6_gt",
+    "pt08_s2_nmhc",
+    "pt08_s3_nox",
+    "pt08_s4_no2",
+    "pt08_s5_o3",
+    "temperature",
+    "relative_humidity",
+    "absolute_humidity",
+    "nox_gt",
+    "no2_gt"
+  ],
+  "features": [
+    "co_gt",
+    "pt08_s1_co",
+    "c6h6_gt",
+    "pt08_s2_nmhc",
+    "pt08_s3_nox",
+    "pt08_s4_no2",
+    "pt08_s5_o3",
+    "temperature",
+    "relative_humidity",
+    "absolute_humidity",
+    "nox_gt",
+    "no2_gt",
+    "co_gt_lag1",
+    "co_gt_lag2",
+    "co_gt_lag3",
+    "co_gt_lag24",
+    "co_gt_roll3_mean",
+    "co_gt_roll24_mean",
+    "co_gt_roll3_std",
+    "co_gt_roll24_max",
+    "co_gt_diff1",
+    "pt08_s1_co_lag1",
+    "pt08_s1_co_roll3_mean",
+    "pt08_s1_co_diff1",
+    "c6h6_gt_lag1",
+    "c6h6_gt_roll3_mean",
+    "c6h6_gt_diff1",
+    "pt08_s2_nmhc_lag1",
+    "pt08_s2_nmhc_roll3_mean",
+    "pt08_s2_nmhc_diff1",
+    "pt08_s3_nox_lag1",
+    "pt08_s3_nox_roll3_mean",
+    "pt08_s3_nox_diff1",
+    "pt08_s4_no2_lag1",
+    "pt08_s4_no2_roll3_mean",
+    "pt08_s4_no2_diff1",
+    "pt08_s5_o3_lag1",
+    "pt08_s5_o3_roll3_mean",
+    "pt08_s5_o3_diff1",
+    "temperature_lag1",
+    "temperature_roll3_mean",
+    "temperature_diff1",
+    "relative_humidity_lag1",
+    "relative_humidity_roll3_mean",
+    "relative_humidity_diff1",
+    "absolute_humidity_lag1",
+    "absolute_humidity_roll3_mean",
+    "absolute_humidity_diff1",
+    "nox_gt_lag1",
+    "nox_gt_roll3_mean",
+    "nox_gt_diff1",
+    "no2_gt_lag1",
+    "no2_gt_roll3_mean",
+    "no2_gt_diff1",
+    "dayofweek",
+    "is_weekend",
+    "dow_sin",
+    "dow_cos",
+    "hour",
+    "is_rush_hour",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "core_features": [
+    "co_gt",
+    "co_gt_lag1",
+    "co_gt_lag2",
+    "co_gt_lag3",
+    "co_gt_lag24",
+    "co_gt_roll3_mean",
+    "co_gt_roll24_mean",
+    "co_gt_roll3_std",
+    "co_gt_roll24_max",
+    "co_gt_diff1"
+  ],
+  "use_month": true,
+  "max_missing_share": 0.3,
+  "params": {
+    "min_samples_leaf": 10,
+    "max_iter": 500,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "l2_regularization": 0.0
+  },
+  "params_source": "recherche aléatoire sur cet entraînement",
+  "refit_on_all_rows": true,
+  "training": {
+    "rows_ready": 6623,
+    "rows_train": 4636,
+    "rows_validation": 1324,
+    "rows_test": 663,
+    "period": [
+      "2004-03-11 18:00:00",
+      "2005-04-04 13:00:00"
+    ],
+    "validation_starts": "2004-12-22 17:00:00",
+    "test_starts": "2005-03-05 08:00:00",
+    "window_rows": null
+  },
+  "metrics": {
+    "train": {
+      "MAE": 0.3370816200871224,
+      "RMSE": 0.4842724509094799,
+      "R2": 0.8869214941563474
+    },
+    "validation": {
+      "MAE": 0.45487552189963,
+      "RMSE": 0.6607725685000425,
+      "R2": 0.7899299221699315,
+      "gain_vs_persistance_pct": 15.06929963967385,
+      "RMSE_relatif_pct": 30.81616979555239
+    },
+    "test": {
+      "MAE": 0.3917444595069435,
+      "RMSE": 0.5632509416958285,
+      "R2": 0.8276688412705728,
+      "gain_vs_persistance_pct": 33.74175325833347,
+      "RMSE_relatif_pct": 26.268095081798652
+    },
+    "persistance_validation": {
+      "MAE": 0.5130412890231622,
+      "RMSE": 0.7780137991287666,
+      "R2": 0.7087708883023012
+    },
+    "persistance_test": {
+      "MAE": 0.5472850678733032,
+      "RMSE": 0.8500842829299131,
+      "R2": 0.6074599906537265
+    },
+    "moyenne_cible": 2.1442397704967537,
+    "ecart_validation_vs_train_pct": 36.44645018709809
+  },
+  "metrics_note": "Scores du modèle entraîné sur la première partie des lignes, évalué sur les lignes suivantes.",
+  "beats_persistence_on_validation": true,
+  "intervals_half_width": {
+    "0.8": 0.6877002085211681,
+    "0.9": 1.0332205895936015,
+    "0.95": 1.3228457780740426
+  },
+  "intervals_note": "Demi-largeur de la bande : la vraie valeur tombait dans prévision ± cette valeur pour cette part des lignes de validation et de test.",
+  "cleaning": {
+    "missing_codes": [
+      -200,
+      -999,
+      -9999
+    ],
+    "drop_threshold": 0.5
+  },
+  "cleaning_report": {
+    "warnings": [
+      "Trous de plus de 3 pas de temps non comblés : {'co_gt': 173, 'pt08_s1_co': 76, 'c6h6_gt': 76, 'pt08_s2_nmhc': 76, 'pt08_s3_nox': 76, 'pt08_s4_no2': 76, 'pt08_s5_o3': 76, 'temperature': 76, 'relative_humidity': 76, 'absolute_humidity': 76, 'nox_gt': 173, 'no2_gt': 173}."
+    ],
+    "rows_in": 9357,
+    "zone_column": null,
+    "zones": [],
+    "zone": null,
+    "needs_zone": false,
+    "time_source": "colonnes date et time",
+    "invalid_timestamps": 0,
+    "missing_code_cells": {
+      "co_gt": 1683,
+      "pt08_s1_co": 366,
+      "nmhc_gt": 8443,
+      "c6h6_gt": 366,
+      "pt08_s2_nmhc": 366,
+      "nox_gt": 1639,
+      "pt08_s3_nox": 366,
+      "no2_gt": 1642,
+      "pt08_s4_no2": 366,
+      "pt08_s5_o3": 366,
+      "temperature": 366,
+      "relative_humidity": 366,
+      "absolute_humidity": 366
+    },
+    "out_of_range_cells": {},
+    "ignored_columns": [],
+    "angle_columns": [],
+    "index_columns": [],
+    "duplicate_share": 0.0,
+    "median_step_hours": 1.0,
+    "freq": "h",
+    "resampled_to_hourly": false,
+    "duplicate_timestamps": 0,
+    "target_auto": false,
+    "target": "co_gt",
+    "rows_added_by_grid": 0,
+    "missing_rate_pct": {
+      "co_gt": 18.0,
+      "pt08_s1_co": 3.9,
+      "c6h6_gt": 3.9,
+      "pt08_s2_nmhc": 3.9,
+      "pt08_s3_nox": 3.9,
+      "pt08_s4_no2": 3.9,
+      "pt08_s5_o3": 3.9,
+      "temperature": 3.9,
+      "relative_humidity": 3.9,
+      "absolute_humidity": 3.9,
+      "nox_gt": 17.5,
+      "no2_gt": 17.5,
+      "nmhc_gt": 90.2
+    },
+    "dropped_columns": [
+      "nmhc_gt"
+    ],
+    "exog": [
+      "pt08_s1_co",
+      "c6h6_gt",
+      "pt08_s2_nmhc",
+      "pt08_s3_nox",
+      "pt08_s4_no2",
+      "pt08_s5_o3",
+      "temperature",
+      "relative_humidity",
+      "absolute_humidity",
+      "nox_gt",
+      "no2_gt"
+    ],
+    "imputed_cells": 871,
+    "measures": [
+      "co_gt",
+      "pt08_s1_co",
+      "c6h6_gt",
+      "pt08_s2_nmhc",
+      "pt08_s3_nox",
+      "pt08_s4_no2",
+      "pt08_s5_o3",
+      "temperature",
+      "relative_humidity",
+      "absolute_humidity",
+      "nox_gt",
+      "no2_gt"
+    ],
+    "rows_out": 9357,
+    "period": [
+      "2004-03-10 18:00:00",
+      "2005-04-04 14:00:00"
+    ],
+    "span_days": 389,
+    "use_month": true,
+    "core_features": [
+      "co_gt",
+      "co_gt_lag1",
+      "co_gt_lag2",
+      "co_gt_lag3",
+      "co_gt_lag24",
+      "co_gt_roll3_mean",
+      "co_gt_roll24_mean",
+      "co_gt_roll3_std",
+      "co_gt_roll24_max",
+      "co_gt_diff1"
+    ],
+    "rows_predictable": 6793,
+    "rows_model_ready": 6623
+  },
+  "columns_seen_at_training": [
+    "date",
+    "time",
+    "co_gt",
+    "pt08_s1_co",
+    "nmhc_gt",
+    "c6h6_gt",
+    "pt08_s2_nmhc",
+    "nox_gt",
+    "pt08_s3_nox",
+    "no2_gt",
+    "pt08_s4_no2",
+    "pt08_s5_o3",
+    "temperature",
+    "relative_humidity",
+    "absolute_humidity"
+  ],
+  "feature_ranges": {
+    "co_gt": {
+      "min": 0.1,
+      "max": 11.9,
+      "p01": 0.3,
+      "p99": 6.7,
+      "mean": 2.1428242488298355,
+      "std": 1.431852778355971
+    },
+    "pt08_s1_co": {
+      "min": 647.0,
+      "max": 2040.0,
+      "p01": 741.0,
+      "p99": 1712.87,
+      "mean": 1108.4009676443907,
+      "std": 218.67172903857704
+    },
+    "c6h6_gt": {
+      "min": 0.2,
+      "max": 63.7,
+      "p01": 0.7,
+      "p99": 33.386999999999986,
+      "mean": 10.182854550952523,
+      "std": 7.399116354993432
+    },
+    "pt08_s2_nmhc": {
+      "min": 387.0,
+      "max": 2214.0,
+      "p01": 470.0,
+      "p99": 1627.87,
+      "mean": 943.4859389174478,
+      "std": 265.503455781853
+    },
+    "pt08_s3_nox": {
+      "min": 322.0,
+      "max": 2683.0,
+      "p01": 401.13,
+      "p99": 1684.0899999999992,
+      "mean": 829.3658149380103,
+      "std": 260.3048513376856
+    },
+    "pt08_s4_no2": {
+      "min": 551.0,
+      "max": 2775.0,
+      "p01": 737.13,
+      "p99": 2322.4799999999996,
+      "mean": 1433.9944814030844,
+      "std": 347.3155540476227
+    },
+    "pt08_s5_o3": {
+      "min": 221.0,
+      "max": 2523.0,
+      "p01": 342.0,
+      "p99": 2117.2199999999993,
+      "mean": 1042.5514061082552,
+      "std": 410.11747590364047
+    },
+    "temperature": {
+      "min": -1.9,
+      "max": 43.1,
+      "p01": 1.8129999999999995,
+      "p99": 39.1,
+      "mean": 17.50290293317206,
+      "std": 8.80288772732497
+    },
+    "relative_humidity": {
+      "min": 9.2,
+      "max": 88.7,
+      "p01": 14.9,
+      "p99": 83.1,
+      "mean": 49.06644995464167,
+      "std": 17.628836564264446
+    },
+    "absolute_humidity": {
+      "min": 0.1847,
+      "max": 2.1806,
+      "p01": 0.269826,
+      "p99": 1.93464,
+      "mean": 0.9718555034774721,
+      "std": 0.3925054598763752
+    },
+    "nox_gt": {
+      "min": 2.0,
+      "max": 1479.0,
+      "p01": 20.0,
+      "p99": 980.0,
+      "mean": 248.1325907842539,
+      "std": 211.63570915550437
+    },
+    "no2_gt": {
+      "min": 2.0,
+      "max": 333.0,
+      "p01": 26.0,
+      "p99": 243.47000000000025,
+      "mean": 112.88877021666158,
+      "std": 48.70601893962045
+    },
+    "co_gt_lag1": {
+      "min": 0.1,
+      "max": 11.9,
+      "p01": 0.3,
+      "p99": 6.7,
+      "mean": 2.140657556998339,
+      "std": 1.4353196089416114
+    },
+    "co_gt_lag2": {
+      "min": 0.1,
+      "max": 11.9,
+      "p01": 0.3,
+      "p99": 6.7,
+      "mean": 2.1344028385927825,
+      "std": 1.439916555237552
+    },
+    "co_gt_lag3": {
+      "min": 0.1,
+      "max": 11.9,
+      "p01": 0.3,
+      "p99": 6.7,
+      "mean": 2.129216367205194,
+      "std": 1.4431369706392772
+    },
+    "co_gt_lag24": {
+      "min": 0.1,
+      "max": 11.9,
+      "p01": 0.3,
+      "p99": 6.8,
+      "mean": 2.176714983139564,
+      "std": 1.448883755655159
+    },
+    "co_gt_roll3_mean": {
+      "min": 0.1,
+      "max": 11.200000000000003,
+      "p01": 0.320333333333335,
+      "p99": 6.333333333333337,
+      "mean": 2.1347589209321063,
+      "std": 1.3205196149769196
+    },
+    "co_gt_roll24_mean": {
+      "min": 0.4708333333333335,
+      "max": 5.679166666666666,
+      "p01": 0.7567083333333334,
+      "p99": 4.4414583333333315,
+      "mean": 2.1296492547016292,
+      "std": 0.7597942655836526
+    },
+    "co_gt_roll3_std": {
+      "min": 0.0,
+      "max": 3.4019602192461535,
+      "p01": 0.0,
+      "p99": 2.2109263251915587,
+      "mean": 0.5066304308728715,
+      "std": 0.48552526355433745
+    },
+    "co_gt_roll24_max": {
+      "min": 1.0,
+      "max": 11.9,
+      "p01": 1.4,
+      "p99": 10.1,
+      "mean": 4.7084377673763145,
+      "std": 1.8478208987824774
+    },
+    "co_gt_diff1": {
+      "min": -5.1,
+      "max": 4.6,
+      "p01": -2.3000000000000003,
+      "p99": 2.5,
+      "mean": 0.0021666918314963,
+      "std": 0.8169269039869885
+    },
+    "pt08_s1_co_lag1": {
+      "min": 647.0,
+      "max": 2040.0,
+      "p01": 738.44,
+      "p99": 1713.0,
+      "mean": 1107.962101766571,
+      "std": 219.7336494847293
+    },
+    "pt08_s1_co_roll3_mean": {
+      "min": 650.3333333333334,
+      "max": 1969.3333333333333,
+      "p01": 751.3466666666667,
+      "p99": 1665.2533333333333,
+      "mean": 1106.7973000252334,
+      "std": 207.63762951004315
+    },
+    "pt08_s1_co_diff1": {
+      "min": -673.0,
+      "max": 659.0,
+      "p01": -260.87,
+      "p99": 345.21999999999935,
+      "mean": 0.48004233444209254,
+      "std": 104.67411253268878
+    },
+    "c6h6_gt_lag1": {
+      "min": 0.2,
+      "max": 63.7,
+      "p01": 0.7,
+      "p99": 33.47799999999997,
+      "mean": 10.172670995017365,
+      "std": 7.424495183512867
+    },
+    "c6h6_gt_roll3_mean": {
+      "min": 0.23333333333333628,
+      "max": 49.83333333333334,
+      "p01": 0.900000000000003,
+      "p99": 30.326666666666693,
+      "mean": 10.147297501892513,
+      "std": 6.849104466015988
+    },
+    "c6h6_gt_diff1": {
+      "min": -38.300000000000004,
+      "max": 34.5,
+      "p01": -11.887,
+      "p99": 13.660999999999966,
+      "mean": 0.010991835500453578,
+      "std": 4.197863708451896
+    },
+    "pt08_s2_nmhc_lag1": {
+      "min": 387.0,
+      "max": 2214.0,
+      "p01": 468.0,
+      "p99": 1630.3399999999992,
+      "mean": 942.6323418390457,
+      "std": 266.84645092580314
+    },
+    "pt08_s2_nmhc_roll3_mean": {
+      "min": 395.0,
+      "max": 1965.6666666666667,
+      "p01": 485.68,
+      "p99": 1557.4400000000003,
+      "mean": 941.2567751703255,
+      "std": 249.85344174200011
+    },
+    "pt08_s2_nmhc_diff1": {
+      "min": -775.0,
+      "max": 796.0,
+      "p01": -341.61,
+      "p99": 432.8699999999999,
+      "mean": 0.8831267009374055,
+      "std": 136.6261058069952
+    },
+    "pt08_s3_nox_lag1": {
+      "min": 322.0,
+      "max": 2683.0,
+      "p01": 401.0,
+      "p99": 1702.5599999999995,
+      "mean": 830.8741506869999,
+      "std": 262.6518822099321
+    },
+    "pt08_s3_nox_roll3_mean": {
+      "min": 327.3333333333333,
+      "max": 2512.0,
+      "p01": 421.0,
+      "p99": 1661.96,
+      "mean": 832.6673479687105,
+      "std": 251.60321550488845
+    },
+    "pt08_s3_nox_diff1": {
+      "min": -1656.0,
+      "max": 702.0,
+      "p01": -327.0,
+      "p99": 254.73999999999978,
+      "mean": -1.5721197459933474,
+      "std": 111.44155469003299
+    },
+    "pt08_s4_no2_lag1": {
+      "min": 551.0,
+      "max": 2775.0,
+      "p01": 738.0,
+      "p99": 2322.119999999999,
+      "mean": 1433.7113845689264,
+      "std": 348.18612771889826
+    },
+    "pt08_s4_no2_roll3_mean": {
+      "min": 557.0,
+      "max": 2573.6666666666665,
+      "p01": 746.0,
+      "p99": 2212.306666666667,
+      "mean": 1433.0817562452687,
+      "std": 333.95255532052073
+    },
+    "pt08_s4_no2_diff1": {
+      "min": -941.0,
+      "max": 857.0,
+      "p01": -397.87,
+      "p99": 458.0,
+      "mean": 0.20169337768370124,
+      "std": 144.77760582214796
+    },
+    "pt08_s5_o3_lag1": {
+      "min": 221.0,
+      "max": 2523.0,
+      "p01": 340.22,
+      "p99": 2127.459999999998,
+      "mean": 1041.7493582968443,
+      "std": 411.299191864017
+    },
+    "pt08_s5_o3_roll3_mean": {
+      "min": 224.33333333333334,
+      "max": 2490.3333333333335,
+      "p01": 350.6666666666667,
+      "p99": 2063.7733333333335,
+      "mean": 1039.4072672218017,
+      "std": 390.7648939135563
+    },
+    "pt08_s5_o3_diff1": {
+      "min": -882.0,
+      "max": 1210.0,
+      "p01": -435.74,
+      "p99": 520.4799999999996,
+      "mean": 0.9298457816752344,
+      "std": 179.25564467614373
+    },
+    "temperature_lag1": {
+      "min": -1.9,
+      "max": 43.4,
+      "p01": 1.8,
+      "p99": 39.27799999999997,
+      "mean": 17.492918616940965,
+      "std": 8.818750169837495
+    },
+    "temperature_roll3_mean": {
+      "min": -1.4666666666666484,
+      "max": 44.1,
+      "p01": 2.0360000000000182,
+      "p99": 38.90000000000001,
+      "mean": 17.492392127176394,
+      "std": 8.768212298119721
+    },
+    "temperature_diff1": {
+      "min": -6.599999999999998,
+      "max": 6.899999999999999,
+      "p01": -3.1999999999999993,
+      "p99": 4.199999999999999,
+      "mean": 0.010462654974296944,
+      "std": 1.3962629685608043
+    },
+    "relative_humidity_lag1": {
+      "min": 9.6,
+      "max": 88.7,
+      "p01": 14.9,
+      "p99": 83.1,
+      "mean": 49.09790125320852,
+      "std": 17.628233377870803
+    },
+    "relative_humidity_roll3_mean": {
+      "min": 10.466666666666677,
+      "max": 87.13333333333337,
+      "p01": 15.466666666666676,
+      "p99": 82.73333333333339,
+      "mean": 49.121125410042914,
+      "std": 17.317482886346745
+    },
+    "relative_humidity_diff1": {
+      "min": -32.7,
+      "max": 36.50000000000001,
+      "p01": -12.586999999999996,
+      "p99": 11.186999999999985,
+      "mean": -0.040459631085576035,
+      "std": 4.5973988694856205
+    },
+    "absolute_humidity_lag1": {
+      "min": 0.1847,
+      "max": 2.1806,
+      "p01": 0.269844,
+      "p99": 1.9344599999999996,
+      "mean": 0.9718680054356033,
+      "std": 0.392491076587607
+    },
+    "absolute_humidity_roll3_mean": {
+      "min": 0.1929333333333342,
+      "max": 2.1336666666666675,
+      "p01": 0.27055333333333415,
+      "p99": 1.9305226666666675,
+      "mean": 0.9720780696442096,
+      "std": 0.39090162175396687
+    },
+    "absolute_humidity_diff1": {
+      "min": -0.5378000000000001,
+      "max": 0.46029999999999993,
+      "p01": -0.1462399999999999,
+      "p99": 0.14973499999999998,
+      "mean": -0.00011363773813123658,
+      "std": 0.04822674177664977
+    },
+    "nox_gt_lag1": {
+      "min": 2.0,
+      "max": 1479.0,
+      "p01": 20.0,
+      "p99": 980.0,
+      "mean": 247.81957583155324,
+      "std": 211.55581194127555
+    },
+    "nox_gt_roll3_mean": {
+      "min": 10.5,
+      "max": 1372.0,
+      "p01": 23.0,
+      "p99": 943.0,
+      "mean": 247.21756715506714,
+      "std": 201.59351874651352
+    },
+    "nox_gt_diff1": {
+      "min": -648.0,
+      "max": 621.0,
+      "p01": -267.0,
+      "p99": 300.91999999999825,
+      "mean": 0.31992980314359837,
+      "std": 92.73950791558067
+    },
+    "no2_gt_lag1": {
+      "min": 2.0,
+      "max": 333.0,
+      "p01": 26.0,
+      "p99": 243.0,
+      "mean": 112.69064693317058,
+      "std": 48.80375825809773
+    },
+    "no2_gt_roll3_mean": {
+      "min": 5.666666666666667,
+      "max": 321.3333333333333,
+      "p01": 28.75166666666667,
+      "p99": 234.16333333333327,
+      "mean": 112.39870777370776,
+      "std": 46.67682074918232
+    },
+    "no2_gt_diff1": {
+      "min": -110.0,
+      "max": 141.0,
+      "p01": -52.0,
+      "p99": 55.47999999999956,
+      "mean": 0.201968564016481,
+      "std": 20.939177202843002
+    },
+    "dayofweek": {
+      "min": 0.0,
+      "max": 6.0,
+      "p01": 0.0,
+      "p99": 6.0,
+      "mean": 3.074739544013287,
+      "std": 2.0472375301708667
+    },
+    "is_weekend": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "mean": 0.3114902612109316,
+      "std": 0.4631376307143135
+    },
+    "dow_sin": {
+      "min": -0.9749279121818236,
+      "max": 0.9749279121818236,
+      "p01": -0.9749279121818236,
+      "p99": 0.9749279121818236,
+      "mean": -0.04555228282461821,
+      "std": 0.7056647073433542
+    },
+    "dow_cos": {
+      "min": -0.9009688679024191,
+      "max": 1.0,
+      "p01": -0.9009688679024191,
+      "p99": 1.0,
+      "mean": 0.023285140222632374,
+      "std": 0.7068031756676999
+    },
+    "hour": {
+      "min": 0.0,
+      "max": 23.0,
+      "p01": 0.0,
+      "p99": 23.0,
+      "mean": 11.722633247772913,
+      "std": 6.8827110982694055
+    },
+    "is_rush_hour": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "mean": 0.2989581760531481,
+      "std": 0.4578360344082947
+    },
+    "hour_sin": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0,
+      "mean": -0.018546786371260993,
+      "std": 0.7075750616485443
+    },
+    "hour_cos": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0,
+      "mean": -0.014742838347718968,
+      "std": 0.706347736300328
+    },
+    "month_sin": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0,
+      "mean": 0.12028012113402732,
+      "std": 0.7037011166517617
+    },
+    "month_cos": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0,
+      "mean": 0.09418304395871065,
+      "std": 0.6939844901847552
+    }
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6"
+  },
+  "limits": "Modèle appris sur les données fournies, pour cette cible et cette zone. Sur une autre zone ou une autre période, réentraîner avant usage."
+}
