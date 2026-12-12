@@ -1,0 +1,23 @@
+{
+  "model": "HistGradientBoosting",
+  "sklearn_version": "1.8.0",
+  "parameters": {
+    "min_samples_leaf": 10,
+    "max_iter": 500,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "l2_regularization": 0.0
+  },
+  "validation": {
+    "n": 264,
+    "RMSE": 0.4732345059612834,
+    "MAE": 0.34630856326512405,
+    "R2": 0.8769497361226508
+  },
+  "test": {
+    "n": 133,
+    "RMSE": 0.48938247079158076,
+    "MAE": 0.31792051792730974,
+    "R2": 0.7153820090213936
+  }
+}
