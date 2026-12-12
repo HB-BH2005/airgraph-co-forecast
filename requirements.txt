@@ -1,0 +1,13 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+joblib
+neo4j
+streamlit
+jupyter
+ucimlrepo
+pyarrow
+ipykernel
+openpyxl
