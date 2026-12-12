@@ -1,0 +1,1171 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://airgraph.org/ontology/airquality#"
+     xml:base="https://airgraph.org/ontology/airquality"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:airquality="https://airgraph.org/ontology/airquality#">
+    <owl:Ontology rdf:about="https://airgraph.org/ontology/airquality">
+        <owl:versionIRI rdf:resource="https://airgraph.org/ontology/airquality/1.0.0"/>
+        <rdfs:comment xml:lang="en">An ontology for air quality monitoring, pollutant measurements, environmental factors, carbon monoxide forecasting, and statistical anomaly detection using the UCI Air Quality dataset.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Ontologie développée dans le cadre du module Cognitive Computing par Meryem EL ATIFI, Hadil BARZANI et Hind ELYOUBI.</rdfs:comment>
+        <rdfs:label xml:lang="en">Air Quality Cognitive System Ontology</rdfs:label>
+        <rdfs:seeAlso xml:lang="fr">Source officielle du dataset UCI Air Quality
+https://doi.org/10.24432/C59K5F</rdfs:seeAlso>
+        <owl:versionInfo xml:lang="fr">Version de l&apos;ontologie
+1.0.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CONCERNS -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#CONCERNS">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#PollutantMeasurement"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CORRELATED_WITH -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#CORRELATED_WITH">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#DETECTS -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#DETECTS">
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Sensor"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#HAS_CONTEXT -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#HAS_CONTEXT">
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#ISSUED_AT -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#ISSUED_AT">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#MEASURES -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#MEASURES">
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Sensor"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#OBSERVES_FACTOR -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#OBSERVES_FACTOR">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PRECEDES -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#PRECEDES">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PREDICTED_FOR -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#PREDICTED_FOR">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PREDICTS -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#PREDICTS">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#RECORDED_AT -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#RECORDED_AT">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#REFERS_TO -->
+
+    <owl:ObjectProperty rdf:about="https://airgraph.org/ontology/airquality#REFERS_TO">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Anomaly"/>
+        <rdfs:range rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#actualValue -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#actualValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#anomalyId -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#anomalyId">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Anomaly"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#datasetSplit -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#datasetSplit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#detectionMethod -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#detectionMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Anomaly"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#factorName -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#factorName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#measurementId -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#measurementId">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#modelName -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#modelName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#pollutantName -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#pollutantName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#predictedValue -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#predictedValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#predictionHorizon -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#predictionHorizon">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#predictionId -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#predictionId">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#predictionUnit -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#predictionUnit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#sensorId -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#sensorId">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Sensor"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#timestamp -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#timestamp">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#unit -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#unit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#upperThreshold -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#upperThreshold">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Anomaly"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#value -->
+
+    <owl:DatatypeProperty rdf:about="https://airgraph.org/ontology/airquality#value">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Anomaly -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#Anomaly">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#REFERS_TO"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#anomalyId"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#detectionMethod"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#upperThreshold"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#COPrediction -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#COPrediction">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Prediction"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#PREDICTS"/>
+                <owl:hasValue rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#predictionHorizon"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#ChemicalSensor -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#ChemicalSensor">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Sensor"/>
+        <owl:disjointWith rdf:resource="https://airgraph.org/ontology/airquality#ReferenceAnalyzer"/>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#EnvironmentalFactor -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalFactor">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#factorName"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Anomaly"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Prediction"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#EnvironmentalMeasurement -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#OBSERVES_FACTOR"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Measurement -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#Measurement">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#RECORDED_AT"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#measurementId"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#unit"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#value"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Anomaly"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Prediction"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#TimePeriod"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Pollutant -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#Pollutant">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#pollutantName"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Anomaly"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Measurement"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Prediction"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#TimePeriod"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PollutantMeasurement -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#PollutantMeasurement">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#CONCERNS"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Prediction -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#Prediction">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#ISSUED_AT"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#PREDICTED_FOR"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#PREDICTS"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#modelName"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#predictedValue"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#predictionHorizon"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#predictionId"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#predictionUnit"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#ReferenceAnalyzer -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#ReferenceAnalyzer">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Sensor"/>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Sensor -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#Sensor">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#sensorId"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Anomaly"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Measurement"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Pollutant"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Prediction"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#TimePeriod"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#SensorMeasurement -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#SensorMeasurement">
+        <rdfs:subClassOf rdf:resource="https://airgraph.org/ontology/airquality#Measurement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty>
+                    <rdf:Description>
+                        <owl:inverseOf rdf:resource="https://airgraph.org/ontology/airquality#DETECTS"/>
+                    </rdf:Description>
+                </owl:onProperty>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TimePeriod -->
+
+    <owl:Class rdf:about="https://airgraph.org/ontology/airquality#TimePeriod">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://airgraph.org/ontology/airquality#timestamp"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Anomaly"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+                    <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Prediction"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#AH_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#AH_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+        <OBSERVES_FACTOR rdf:resource="https://airgraph.org/ontology/airquality#AbsoluteHumidity"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AH_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">unspecified</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4621</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#ANOM_001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#ANOM_001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Anomaly"/>
+        <REFERS_TO rdf:resource="https://airgraph.org/ontology/airquality#NOX_M001"/>
+        <anomalyId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ANOM_001</anomalyId>
+        <detectionMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IQR_full_raw</detectionMethod>
+        <upperThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">668</upperThreshold>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#AbsoluteHumidity -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#AbsoluteHumidity">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+        <factorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AbsoluteHumidity</factorName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#C6H6 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#C6H6">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Benzène</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CO -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#CO">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Monoxyde de carbone</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CO_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#CO_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#PollutantMeasurement"/>
+        <CONCERNS rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CO_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mg/m3</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CO_M002 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#CO_M002">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#PollutantMeasurement"/>
+        <CONCERNS rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0400"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CO_M002</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mg/m3</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#CO_M003 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#CO_M003">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#PollutantMeasurement"/>
+        <CONCERNS rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0500"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CO_M003</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mg/m3</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#NMHC -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#NMHC">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hydrocarbures non méthaniques</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#NO2 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#NO2">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dioxyde d&apos;azote</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#NOX_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#NOX_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#PollutantMeasurement"/>
+        <CONCERNS rdf:resource="https://airgraph.org/ontology/airquality#NOx"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0800"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NOX_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ppb</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">896</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#NOx -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#NOx">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Oxydes d&apos;azote</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#O3 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#O3">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#Pollutant"/>
+        <pollutantName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ozone</pollutantName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PRED_CO_001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PRED_CO_001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#COPrediction"/>
+        <ISSUED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050318_1900"/>
+        <PREDICTED_FOR rdf:resource="https://airgraph.org/ontology/airquality#TP_20050318_2000"/>
+        <PREDICTS rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <modelName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HistGradientBoosting</modelName>
+        <predictedValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.549350512170231</predictedValue>
+        <predictionHorizon rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1</predictionHorizon>
+        <predictionId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PRED_CO_001</predictionId>
+        <predictionUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mg/m3</predictionUnit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PRED_CO_002 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PRED_CO_002">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#COPrediction"/>
+        <ISSUED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050318_2000"/>
+        <PREDICTED_FOR rdf:resource="https://airgraph.org/ontology/airquality#TP_20050318_2100"/>
+        <PREDICTS rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <modelName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HistGradientBoosting</modelName>
+        <predictedValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.53850612783418</predictedValue>
+        <predictionHorizon rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1</predictionHorizon>
+        <predictionId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PRED_CO_002</predictionId>
+        <predictionUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mg/m3</predictionUnit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PT08_S1 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PT08_S1">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+        <DETECTS rdf:resource="https://airgraph.org/ontology/airquality#S1_M001"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PT08_S1</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PT08_S2 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PT08_S2">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+        <DETECTS rdf:resource="https://airgraph.org/ontology/airquality#S2_M001"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#NMHC"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PT08_S2</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PT08_S3 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PT08_S3">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+        <DETECTS rdf:resource="https://airgraph.org/ontology/airquality#S3_M001"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#NOx"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PT08_S3</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PT08_S4 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PT08_S4">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+        <DETECTS rdf:resource="https://airgraph.org/ontology/airquality#S4_M001"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#NO2"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PT08_S4</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#PT08_S5 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#PT08_S5">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ChemicalSensor"/>
+        <DETECTS rdf:resource="https://airgraph.org/ontology/airquality#S5_M001"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#O3"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PT08_S5</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#REF_C6H6 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#REF_C6H6">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ReferenceAnalyzer"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#C6H6"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REF_C6H6</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#REF_CO -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#REF_CO">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ReferenceAnalyzer"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#CO"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REF_CO</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#REF_NO2 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#REF_NO2">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ReferenceAnalyzer"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#NO2"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REF_NO2</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#REF_NOx -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#REF_NOx">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#ReferenceAnalyzer"/>
+        <MEASURES rdf:resource="https://airgraph.org/ontology/airquality#NOx"/>
+        <sensorId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REF_NOx</sensorId>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#RH_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#RH_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+        <OBSERVES_FACTOR rdf:resource="https://airgraph.org/ontology/airquality#RelativeHumidity"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RH_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">%</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">57.5</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#RelativeHumidity -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#RelativeHumidity">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+        <factorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RelativeHumidity</factorName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#S1_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#S1_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">raw_response</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#S2_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#S2_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S2_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">raw_response</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">670</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#S3_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#S3_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S3_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">raw_response</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#S4_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#S4_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S4_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">raw_response</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">917</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#S5_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#S5_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#SensorMeasurement"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S5_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">raw_response</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1158</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TEMP_M001 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TEMP_M001">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalMeasurement"/>
+        <OBSERVES_FACTOR rdf:resource="https://airgraph.org/ontology/airquality#Temperature"/>
+        <RECORDED_AT rdf:resource="https://airgraph.org/ontology/airquality#TP_20050201_0300"/>
+        <measurementId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TEMP_M001</measurementId>
+        <unit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">degC</unit>
+        <value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.7</value>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050201_0300 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050201_0300">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-02-01T03:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050201_0400 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050201_0400">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-02-01T04:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050201_0500 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050201_0500">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-02-01T05:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050201_0800 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050201_0800">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-02-01T08:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050318_1900 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050318_1900">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-03-18T19:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050318_2000 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050318_2000">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-03-18T20:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#TP_20050318_2100 -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#TP_20050318_2100">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#TimePeriod"/>
+        <timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2005-03-18T21:00:00</timestamp>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://airgraph.org/ontology/airquality#Temperature -->
+
+    <owl:NamedIndividual rdf:about="https://airgraph.org/ontology/airquality#Temperature">
+        <rdf:type rdf:resource="https://airgraph.org/ontology/airquality#EnvironmentalFactor"/>
+        <factorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Temperature</factorName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#AH_M001"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#RH_M001"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#TEMP_M001"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#AbsoluteHumidity"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#RelativeHumidity"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#Temperature"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#C6H6"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#CO"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#NMHC"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#NO2"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#NOx"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#O3"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#CO_M001"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#CO_M002"/>
+            <rdf:Description rdf:about="https://airgraph.org/ontology/airquality#CO_M003"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi -->
+

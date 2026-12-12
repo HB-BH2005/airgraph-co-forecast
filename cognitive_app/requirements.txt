@@ -1,0 +1,9 @@
+neo4j>=5.26,<7
+streamlit>=1.40,<2
+pandas>=2.2,<3
+numpy>=1.26,<3
+plotly>=5,<7
+pyvis==0.3.2
+python-dotenv>=1,<2
+scikit-learn==1.8.0
+joblib>=1.4,<2
