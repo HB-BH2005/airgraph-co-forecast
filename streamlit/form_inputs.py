@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from air_quality_pipeline import COMPASS, SEASON, DataValidationError, column_kind
+from model_store import list_shared_models, supabase_is_configured
 from predict_hgb import predict_dataframe
 
 MODEL_DIR = Path(__file__).resolve().parent / "models"
@@ -60,7 +61,10 @@ KIND_HELP = {
 # Modèles disponibles
 # ----------------------------------------------------------------------------------------------
 def list_models(model_dir=MODEL_DIR) -> dict:
-    """Nom -> métadonnées, pour chaque modèle dont le .joblib et le .json existent."""
+    """Catalogue partagé Supabase, ou modèles locaux en développement."""
+    if supabase_is_configured():
+        return list_shared_models()
+
     out = {}
     for js in sorted(Path(model_dir).glob("*.json")):
         if js.with_suffix(".joblib").exists():

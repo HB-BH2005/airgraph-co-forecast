@@ -403,11 +403,12 @@ def inspect_dataset(raw: pd.DataFrame, *, zone=None, column_map=None) -> dict:
 # Étape 2 : nettoyage complet
 # ----------------------------------------------------------------------------------------------
 def clean_raw_data(raw: pd.DataFrame, *, target=None, zone=None, column_map=None, missing_codes=MISSING_CODES,
-                   drop_threshold=None, window_rows=None, keep_columns=None, freq=None):
+                   drop_threshold=None, window_rows=None, keep_columns=None, feature_columns=None, freq=None):
     """Renvoie (tableau nettoyé sur une grille régulière, rapport).
 
     target         : colonne à prévoir. None = la plus probable, avec un avertissement.
     keep_columns   : en prédiction, les colonnes que le modèle attend.
+    feature_columns: à l'entraînement, mesures explicatives choisies par l'utilisateur.
     freq           : en prédiction, le pas de temps du modèle, "h" ou "D".
     drop_threshold : à l'entraînement, écarte les colonnes explicatives trop manquantes.
     """
@@ -469,6 +470,18 @@ def clean_raw_data(raw: pd.DataFrame, *, target=None, zone=None, column_map=None
             raise DataValidationError(
                 f"Colonnes attendues par le modèle et absentes du fichier : {', '.join(absent)}.")
         exog = [c for c in keep_columns if c != target]
+    elif feature_columns is not None:
+        selected, absent = [], []
+        for name in feature_columns:
+            normalized = RENAME.get(to_snake(name), to_snake(name))
+            if normalized not in cols:
+                absent.append(normalized)
+            elif normalized != target and normalized not in selected:
+                selected.append(normalized)
+        if absent:
+            raise DataValidationError(
+                f"Mesures explicatives absentes du fichier : {', '.join(absent)}.")
+        exog = selected
     else:
         exog = sorted((c for c in cols if c != target), key=lambda c: miss0[c])[:MAX_EXOG]
         if len(cols) - 1 > MAX_EXOG:
@@ -568,7 +581,7 @@ def build_features(base: pd.DataFrame, target: str, exog: list, freq: str, use_m
 # Chaîne complète
 # ----------------------------------------------------------------------------------------------
 def prepare_dataset(raw: pd.DataFrame, *, mode: str, model_meta: dict | None = None, target=None, zone=None,
-                    column_map=None, window_rows=None):
+                    column_map=None, window_rows=None, feature_columns=None):
     """mode = "train" : détecte tout, écarte les colonnes trop manquantes, définit les variables.
     mode = "predict" : reprend cible, colonnes et variables du modèle enregistré.
 
@@ -583,7 +596,8 @@ def prepare_dataset(raw: pd.DataFrame, *, mode: str, model_meta: dict | None = N
 
     if mode == "train":
         base, rep = clean_raw_data(raw, target=target, zone=zone, column_map=column_map,
-                                   drop_threshold=DROP_THRESHOLD, window_rows=window_rows)
+                                   drop_threshold=DROP_THRESHOLD, window_rows=window_rows,
+                                   feature_columns=feature_columns)
         use_month = rep["span_days"] >= 300
     else:
         base, rep = clean_raw_data(raw, target=model_meta["target"], zone=zone, column_map=column_map,

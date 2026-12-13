@@ -2,6 +2,7 @@
 import streamlit as st
 
 from form_inputs import MODEL_DIR, column_help, list_models
+from model_store import ModelStoreError, load_shared_model, supabase_is_configured
 from predict_hgb import load_model
 
 
@@ -40,14 +41,42 @@ def _load(name: str, modified: float):
     return load_model(name, MODEL_DIR)
 
 
+@st.cache_resource(show_spinner=False)
+def _load_shared(model_id: str, created_at: str):
+    # Les IDs sont uniques; created_at renouvelle la clé si une entrée est remplacée manuellement.
+    return load_shared_model(model_id)
+
+
 def model_picker():
-    models = list_models()
-    if not models:
-        st.error("Aucun modèle dans le dossier models/. Entraîne-en un avec : "
-                 "python train_hgb.py --data fichier.csv --target colonne --name mon_modele")
+    try:
+        shared = supabase_is_configured()
+        models = list_models()
+    except ModelStoreError as exc:
+        st.error(str(exc))
         st.stop()
-    name = st.sidebar.selectbox("Modèle", list(models), key="model_name")
-    model, meta = _load(name, (MODEL_DIR / f"{name}.joblib").stat().st_mtime)
+
+    if not models:
+        if shared:
+            st.error("Aucun modèle partagé dans Supabase. Entraîne-en un dans le Mode 2.")
+        else:
+            st.error("Aucun modèle dans le dossier models/. Entraîne-en un dans le Mode 2.")
+        st.stop()
+
+    model_key = st.sidebar.selectbox(
+        "Modèle",
+        list(models),
+        format_func=lambda key: models[key].get("_display_name", models[key].get("name", key)),
+        key="model_name",
+    )
+    if shared:
+        registry_time = str(models[model_key].get("_registry_created_at", ""))
+        try:
+            model, meta = _load_shared(model_key, registry_time)
+        except ModelStoreError as exc:
+            st.error(str(exc))
+            st.stop()
+    else:
+        model, meta = _load(model_key, (MODEL_DIR / f"{model_key}.joblib").stat().st_mtime)
 
     unit = column_help(meta["target"])[1]
     step = "1 heure" if meta["freq"] == "h" else "1 jour"
@@ -60,4 +89,4 @@ def model_picker():
         f"**Contre la persistance** : {v['gain_vs_persistance_pct']:+.0f} % d'erreur en validation")
     if not meta["beats_persistence_on_validation"]:
         st.sidebar.error("Ce modèle ne bat pas la persistance. Ne pas l'utiliser tel quel.")
-    return name, model, meta
+    return model_key, model, meta

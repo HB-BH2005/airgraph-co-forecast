@@ -65,11 +65,18 @@ def parse_map(items) -> dict | None:
 
 
 def train(data_path, model_dir="models", name="hgb_model", target=None, zone=None, column_map=None,
-          window_rows=None, search=True, refit=True) -> dict:
+          window_rows=None, search=True, refit=True, feature_columns=None,
+          train_fraction=TRAIN_FRAC, validation_fraction=VAL_FRAC) -> dict:
+    test_fraction = 1.0 - train_fraction - validation_fraction
+    if train_fraction <= 0 or validation_fraction <= 0 or test_fraction <= 0:
+        raise DataValidationError(
+            "Les parts apprentissage, validation et test doivent être positives et totaliser 100 %.")
+
     # 1. Nettoyage et variables, avec les mêmes fonctions que la prédiction
     raw = load_raw(data_path)
     feat, features, report = prepare_dataset(raw, mode="train", target=target, zone=zone,
-                                             column_map=column_map, window_rows=window_rows)
+                                             column_map=column_map, window_rows=window_rows,
+                                             feature_columns=feature_columns)
     tgt, freq = report["target"], report["freq"]
     ready = feat[feat["is_model_ready"]].sort_values("timestamp").reset_index(drop=True)
     if len(ready) < MIN_TRAIN_ROWS[freq]:
@@ -79,7 +86,7 @@ def train(data_path, model_dir="models", name="hgb_model", target=None, zone=Non
 
     # 2. Découpage chronologique : apprentissage, validation, test
     n = len(ready)
-    a, b = int(n * TRAIN_FRAC), int(n * (TRAIN_FRAC + VAL_FRAC))
+    a, b = int(n * train_fraction), int(n * (train_fraction + validation_fraction))
     X_tr, y_tr, X_va, y_va, X_te, y_te = X.iloc[:a], y.iloc[:a], X.iloc[a:b], y.iloc[a:b], X.iloc[b:], y.iloc[b:]
 
     # 3. Réglages : recherche sur l'apprentissage seulement, validation croisée dans l'ordre du temps
@@ -134,12 +141,19 @@ def train(data_path, model_dir="models", name="hgb_model", target=None, zone=Non
         "refit_on_all_rows": refit,
         "training": {
             "rows_ready": n, "rows_train": a, "rows_validation": b - a, "rows_test": n - b,
+            "split": {
+                "strategy": "chronological",
+                "train_fraction": train_fraction,
+                "validation_fraction": validation_fraction,
+                "test_fraction": test_fraction,
+            },
             "period": [str(ready["timestamp"].iloc[0]), str(ready["timestamp"].iloc[-1])],
             "validation_starts": str(ready["timestamp"].iloc[a]), "test_starts": str(ready["timestamp"].iloc[b]),
             "window_rows": window_rows,
         },
         "metrics": metrics,
-        "metrics_note": "Scores du modèle entraîné sur la première partie des lignes, évalué sur les lignes suivantes.",
+        "metrics_note": ("Découpage chronologique sans mélange : apprentissage sur la première partie, "
+                         "validation sur la partie suivante et test sur les dernières lignes."),
         "beats_persistence_on_validation": bool(metrics["validation"]["gain_vs_persistance_pct"] > 0),
         "intervals_half_width": intervals,
         "intervals_note": "Demi-largeur de la bande : la vraie valeur tombait dans prévision ± cette valeur "

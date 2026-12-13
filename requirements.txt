@@ -14,3 +14,4 @@ openpyxl
 plotly>=5,<7
 pyvis==0.3.2
 python-dotenv>=1,<2
+supabase>=2,<3

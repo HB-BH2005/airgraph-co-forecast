@@ -1,6 +1,7 @@
 import streamlit as st
 
 from form_inputs import list_models
+from model_store import ModelStoreError
 from ui_common import page_config
 
 page_config("Accueil")
@@ -36,7 +37,12 @@ st.write(
 st.page_link("pages/2_Donnees.py", label="Comprendre les données")
 
 st.subheader("Modèles disponibles")
-models = list_models()
+try:
+    models = list_models()
+except ModelStoreError as exc:
+    st.error(str(exc))
+    st.stop()
+
 if not models:
     st.info("Aucun modèle n'est encore disponible.")
 else:
