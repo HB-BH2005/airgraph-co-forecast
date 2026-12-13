@@ -7,9 +7,14 @@ import streamlit.components.v1 as components
 import plotly.express as px
 import joblib
 from pyvis.network import Network
-from engine import query, STATS, ANOM, CONTEXT, CORR, HISTORY, PRED, QUESTIONS, GRAPH
+try:
+    from cognitive_app.engine import query, STATS, ANOM, CONTEXT, CORR, HISTORY, PRED, QUESTIONS, GRAPH
+except ModuleNotFoundError as exc:
+    if exc.name != 'cognitive_app':
+        raise
+    from engine import query, STATS, ANOM, CONTEXT, CORR, HISTORY, PRED, QUESTIONS, GRAPH
 ROOT=Path(__file__).resolve().parent
-st.set_page_config(page_title='AirGraph',page_icon='🌿',layout='wide')
+st.set_page_config(page_title='AirGraph',layout='wide')
 @st.cache_data
 def data():
     return pd.read_csv(ROOT/'data/eda_air_quality.csv',parse_dates=['timestamp','target_timestamp'])

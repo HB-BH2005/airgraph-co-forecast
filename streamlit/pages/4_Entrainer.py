@@ -168,7 +168,7 @@ if st.button("Entraîner le modèle", type="primary", disabled=not safe_name):
                 "Le modèle ne bat pas la persistance sur la validation. "
                 "Il est enregistré, mais son utilisation nécessite prudence."
             )
-        st.page_link("pages/3_Previsions.py", label="Utiliser ce modèle")
+        st.page_link("streamlit/pages/3_Previsions.py", label="Utiliser ce modèle")
     except DataValidationError as exc:
         st.error(f"Entraînement impossible : {exc}")
     except Exception as exc:

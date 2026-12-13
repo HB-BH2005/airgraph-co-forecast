@@ -93,8 +93,9 @@ airgraph-co-forecast/
 ├── models/
 │   └── best_model.joblib              # Modèle de régression retenu et liste des variables
 │
-├── app/
-│   └── streamlit_app.py               # Application web locale multi-pages
+├── app.py                             # Navigation et accueil communs des applications Streamlit
+├── cognitive_app/                     # Analyse cognitive, données et modèle Neo4j
+├── streamlit/                         # Prévision, données, entraînement et modèles ML
 │
 ├── reports/
 │   ├── report.pdf                     # Rapport synthétique du projet (8 à 12 pages)
@@ -191,11 +192,13 @@ python graph/import_graph.py
 
 ### **Étape 4 : Lancement de l’interface Streamlit**
 
-Démarrer l’application de démonstration locale :
+Démarrer l’application unifiée depuis la racine du dépôt. Son accueil commun donne accès aux pages de prévision ML et à l’application cognitive :
 
 ```
-streamlit run app/streamlit_app.py
+streamlit run app.py
 ```
+
+Les pages de prévision et d'entraînement utilisent les modèles du dossier `streamlit/models/`. L'exploration cognitive conserve ses données et son modèle dans `cognitive_app/data/` et `cognitive_app/models/`, et ses réglages Neo4j dans `cognitive_app/.env` (à créer depuis `.env.example`). Les deux applications d'origine restent disponibles : l'application cognitive peut aussi être lancée séparément depuis `cognitive_app/` avec `python -m streamlit run app.py`.
 
 ## **Modélisation par apprentissage automatique**
 
@@ -256,7 +259,7 @@ Les anomalies retenues sont intégrées sous forme de nœuds `Anomaly` dans Neo4
 
 ## **Interface locale Streamlit**
 
-L’application `app/streamlit_app.py` s’articule autour de six pages :
+L’application unifiée `app.py` propose un accueil commun, les pages de prévision ML et l'exploration cognitive. Cette dernière conserve ses six vues :
 
 | Page          | Fonctionnalités                                                                                           |
 | ------------- | --------------------------------------------------------------------------------------------------------- |
