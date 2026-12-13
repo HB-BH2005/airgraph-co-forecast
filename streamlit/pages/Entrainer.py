@@ -1,6 +1,8 @@
 from contextlib import nullcontext
 from pathlib import Path
 import html
+import hmac
+import os
 import re
 import tempfile
 
@@ -16,6 +18,16 @@ from ui_common import page_config
 
 page_config("Entraîner un modèle")
 st.title("Entraîner un modèle")
+# Prevent anonymous visitors from training or publishing shared models.
+training_password = os.getenv("AIRGRAPH_TRAINING_PASSWORD")
+if not training_password:
+    st.info("Entraînement réservé à l’équipe. Configurer AIRGRAPH_TRAINING_PASSWORD pour l’activer.")
+    st.stop()
+entered = st.text_input("Mot de passe équipe", type="password", key="training_access")
+if not hmac.compare_digest(entered.encode(), training_password.encode()):
+    st.info("Accès équipe requis.")
+    st.stop()
+
 st.write(
     "Importe un fichier horaire ou journalier, choisis ce que le modèle doit prévoir et les mesures à utiliser, "
     "puis entraîne et enregistre un modèle."
