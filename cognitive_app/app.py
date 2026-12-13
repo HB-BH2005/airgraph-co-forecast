@@ -14,7 +14,7 @@ except ModuleNotFoundError as exc:
         raise
     from engine import query, STATS, ANOM, CONTEXT, CORR, HISTORY, PRED, QUESTIONS, GRAPH
 ROOT=Path(__file__).resolve().parent
-st.set_page_config(page_title='AirGraph',layout='wide')
+st.set_page_config(page_title='AirGraph | Qualité de l’air',layout='wide')
 @st.cache_data
 def data():
     return pd.read_csv(ROOT/'data/eda_air_quality.csv',parse_dates=['timestamp','target_timestamp'])
@@ -38,10 +38,10 @@ def graph():
     net.set_options('{"physics":{"stabilization":{"iterations":300}},"interaction":{"navigationButtons":true,"hover":true},"edges":{"smooth":false}}')
     html=net.generate_html(); components.html(html,height=670,scrolling=True); st.download_button('Exporter le graphe interactif HTML',html,'AirGraph.html','text/html')
 st.sidebar.title('AirGraph')
-page=st.sidebar.radio('Navigation',['Accueil','Analyse','Prévision','Anomalies','Graphe','Questions'])
+page=st.sidebar.radio('Navigation',['Vue d’ensemble cognitive','Analyse','Prévision','Anomalies','Graphe de connaissances','Questions métier'])
 st.title(page+' | AirGraph')
 try:
-    if page=='Accueil':
+    if page=='Vue d’ensemble cognitive':
         st.markdown('Prototype local de surveillance, analyse et prévision du CO à t+1. Source : [UCI Air Quality](https://archive.ics.uci.edu/dataset/360/air+quality).')
         st.write('EDA → ML → Ontologie OWL → Neo4j → Requêtes cognitives → Streamlit')
         s=query(STATS)[0]; cols=st.columns(3)
@@ -62,7 +62,7 @@ try:
             item=st.selectbox('Anomalie du graphe',a,format_func=lambda x:x['id']); st.write(f"{item['polluant']} : {item['valeur']} {item['unite']} le {item['date']}, seuil supérieur {item['seuil']}."); st.subheader('Contexte environnemental'); table(query(CONTEXT,id=item['id'])); st.subheader('Polluants corrélés'); table(query(CORR,id=item['id'])); h=pd.DataFrame(query(HISTORY,id=item['id']));
             if not h.empty: st.plotly_chart(px.line(h,x='date',y=['valeur','seuil'],markers=True),use_container_width=True)
         st.caption('Anomalies statistiques, non réglementaires. Corrélation et contexte ne prouvent pas la causalité.')
-    elif page=='Graphe': graph()
+    elif page=='Graphe de connaissances': graph()
     else:
         name=st.selectbox('Question métier',list(QUESTIONS)); q,explanation=QUESTIONS[name]; params={}
         if name=='Historique du CO':

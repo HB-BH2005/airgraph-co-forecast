@@ -1,5 +1,6 @@
 from contextlib import nullcontext
 from pathlib import Path
+import html
 import re
 import tempfile
 
@@ -13,8 +14,8 @@ from train_hgb import train
 from ui_common import page_config
 
 
-page_config("Entraîner")
-st.title("Entraîner un nouveau modèle")
+page_config("Entraîner un modèle")
+st.title("Entraîner un modèle")
 st.write(
     "Importe un fichier horaire ou journalier, choisis ce que le modèle doit prévoir et les mesures à utiliser, "
     "puis entraîne et enregistre un modèle."
@@ -51,10 +52,71 @@ if not initial["ok"]:
     st.stop()
 
 st.markdown("### Étape 2 — Vérifier les données reconnues")
-c1, c2, c3 = st.columns(3)
-c1.metric("Lignes", f"{initial['rows']:,}".replace(",", " "))
-c2.metric("Pas médian", initial["median_step"])
-c3.metric("Date reconnue", initial["time_source"])
+step = pd.to_timedelta(initial["median_step"], errors="coerce")
+if pd.isna(step):
+    step_display = "indisponible"
+else:
+    seconds = int(step.total_seconds())
+    if seconds % 86400 == 0:
+        step_display = f"{seconds // 86400} j"
+    elif seconds % 3600 == 0:
+        step_display = f"{seconds // 3600} h"
+    elif seconds % 60 == 0:
+        step_display = f"{seconds // 60} min"
+    else:
+        step_display = f"{step.total_seconds():g} s"
+
+summary_cards = [
+    ("Lignes", f"{initial['rows']:,}".replace(",", " ")),
+    ("Pas médian", step_display),
+    ("Date reconnue", initial["time_source"]),
+]
+st.markdown(
+    """
+    <style>
+    .dataset-summary-card {
+        box-sizing: border-box;
+        min-height: 88px;
+        height: 100%;
+        padding: 12px 14px;
+        border-left: 3px solid #1565C0;
+        border-radius: 8px;
+        background: #F4F7FA;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+    }
+    .dataset-summary-label {
+        color: #334155;
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+    .dataset-summary-value {
+        color: #111827;
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+        font-weight: 400;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    @media (max-width: 700px) {
+        .dataset-summary-card { min-height: 72px; padding: 10px 12px; }
+        .dataset-summary-value { font-size: 1.25rem; }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+columns = st.columns(3)
+for column, (label, value) in zip(columns, summary_cards):
+    column.markdown(
+        f'<div class="dataset-summary-card">'
+        f'<div class="dataset-summary-label">{html.escape(label)}</div>'
+        f'<div class="dataset-summary-value">{html.escape(str(value))}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
 
 numeric = initial["numeric_columns"]
 preview = pd.DataFrame(
@@ -284,7 +346,7 @@ if st.button("Entraîner le modèle", type="primary", disabled=not safe_name):
                 "Le modèle ne bat pas la persistance sur la validation. "
                 "Il est enregistré, mais son utilisation nécessite prudence."
             )
-        st.page_link("streamlit/pages/3_Previsions.py", label="Utiliser ce modèle")
+        st.page_link("streamlit/pages/Previsions.py", label="Utiliser ce modèle")
     except DataValidationError as exc:
         st.error(f"Entraînement impossible : {exc}")
     except ModelStoreError as exc:

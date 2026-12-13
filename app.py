@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "streamlit"))
 
 
 def home() -> None:
-    st.title("Qualité de l'air | AirGraph")
+    st.title("AirGraph — Qualité de l’air")
     st.write(
         "Une application réunissant la prévision de la qualité de l'air et "
         "l'exploration cognitive des mesures et du graphe de connaissances."
@@ -21,7 +21,7 @@ def home() -> None:
     forecast_col, training_col = st.columns(2)
     with forecast_col:
         st.page_link(forecast_page, label="Faire une prévision")
-        st.page_link(data_page, label="Comprendre les données")
+        st.page_link(data_page, label="Données et modèles")
     with training_col:
         st.page_link(training_page, label="Entraîner un modèle")
 
@@ -33,20 +33,20 @@ def home() -> None:
     st.page_link(cognitive_page, label="Ouvrir l'exploration cognitive")
 
 
-st.set_page_config(page_title="Qualité de l'air | AirGraph", layout="wide")
+st.set_page_config(page_title="AirGraph — Qualité de l’air", layout="wide")
 
 home_page = st.Page(home, title="Accueil", default=True)
 data_page = st.Page(
-    "streamlit/pages/2_Donnees.py",
-    title="Données et modèle",
+    "streamlit/pages/Donnees.py",
+    title="Données et modèles",
 )
 forecast_page = st.Page(
-    "streamlit/pages/3_Previsions.py",
+    "streamlit/pages/Previsions.py",
     title="Prévision",
 )
 training_page = st.Page(
-    "streamlit/pages/4_Entrainer.py",
-    title="Entraîner",
+    "streamlit/pages/Entrainer.py",
+    title="Entraîner un modèle",
 )
 cognitive_page = st.Page(
     "cognitive_app/app.py",
@@ -55,7 +55,7 @@ cognitive_page = st.Page(
 
 navigation = st.navigation(
     {
-        "Accueil": [home_page],
+        "Général": [home_page],
         "Prévision ML": [data_page, forecast_page, training_page],
         "Analyse cognitive": [cognitive_page],
     }

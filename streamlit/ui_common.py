@@ -29,6 +29,29 @@ def page_config(title: str) -> None:
             border-radius: 8px;
             padding: 12px;
         }
+        .st-key-forecast-metrics [data-testid="stMetricLabel"] p,
+        .st-key-forecast-metrics [data-testid="stMetricValue"] div {
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+            text-overflow: clip;
+        }
+        @media (max-width: 1200px) {
+            .st-key-forecast-metrics [data-testid="stHorizontalBlock"] {
+                flex-wrap: wrap !important;
+            }
+            .st-key-forecast-metrics [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+                flex: 1 1 calc(50% - 1rem) !important;
+                min-width: calc(50% - 1rem) !important;
+                max-width: calc(50% - 1rem) !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .st-key-forecast-metrics [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True,

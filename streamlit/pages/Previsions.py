@@ -8,8 +8,8 @@ from air_quality_pipeline import DataValidationError
 from form_inputs import (column_help, empty_tables, example_tables, input_plan, predict_from_form, validate_form)
 from ui_common import model_picker, page_config
 
-page_config("Prévisions")
-st.title("Prévision par formulaire")
+page_config("Prévision")
+st.title("Prévision")
 name, model, meta = model_picker()
 plan = input_plan(meta)
 target = plan["target"]
@@ -93,11 +93,12 @@ if submitted:
             st.stop()
 
         st.success("Prévision calculée.")
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric(f"{target} prévu, {out['heure_prevue']:%d/%m/%Y %H:%M}", f"{out['prediction']:.3g} {unit}")
-        m2.metric(f"Bande à {int(coverage * 100)} %", f"{out['bas']:.3g} à {out['haut']:.3g}")
-        m3.metric("Valeur actuelle", f"{out['valeur_actuelle']:.3g} {unit}")
-        m4.metric("Variation prévue", f"{out['prediction'] - out['valeur_actuelle']:+.3g} {unit}")
+        with st.container(key="forecast-metrics"):
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric(f"{target} prévu, {out['heure_prevue']:%d/%m/%Y %H:%M}", f"{out['prediction']:.3g} {unit}")
+            m2.metric(f"Bande à {int(coverage * 100)} %", f"{out['bas']:.3g} à {out['haut']:.3g}")
+            m3.metric("Valeur actuelle", f"{out['valeur_actuelle']:.3g} {unit}")
+            m4.metric("Variation prévue", f"{out['prediction'] - out['valeur_actuelle']:+.3g} {unit}")
         for w in out["avertissements"]:
             st.warning(w + " La prévision est alors moins fiable.")
 

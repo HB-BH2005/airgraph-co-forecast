@@ -4,8 +4,8 @@ import streamlit as st
 from form_inputs import column_help, describe_features, describe_inputs, input_plan
 from ui_common import model_picker, page_config
 
-page_config("Données")
-st.title("Comprendre les données et les champs")
+page_config("Données et modèles")
+st.title("Données et modèles")
 name, model, meta = model_picker()
 plan = input_plan(meta)
 target = plan["target"]
