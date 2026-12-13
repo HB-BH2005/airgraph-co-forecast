@@ -29,7 +29,7 @@ except ModelStoreError as exc:
 if shared_models:
     st.caption("Supabase est configuré : les nouveaux modèles seront partagés avec tous les utilisateurs.")
 
-st.markdown("### Étape 1 — Importer les données")
+st.markdown("### Étape 1 : Importer les données")
 uploaded = st.file_uploader(
     "Fichier CSV, Parquet ou Excel",
     type=["csv", "parquet", "xlsx", "xls"],
@@ -51,7 +51,7 @@ if not initial["ok"]:
     st.error(initial["error"])
     st.stop()
 
-st.markdown("### Étape 2 — Vérifier les données reconnues")
+st.markdown("### Étape 2 : Vérifier les données reconnues")
 step = pd.to_timedelta(initial["median_step"], errors="coerce")
 if pd.isna(step):
     step_display = "indisponible"
@@ -153,7 +153,7 @@ if not all_numeric:
     st.error("Aucune mesure numérique exploitable n'a été reconnue dans ce fichier.")
     st.stop()
 
-st.markdown("### Étape 3 — Choisir la cible et les mesures d'entrée")
+st.markdown("### Étape 3 : Choisir la cible et les mesures d'entrée")
 st.caption(
     "La cible est la valeur que le modèle prévoit au prochain pas de temps. "
     "Les retards et l'historique de cette cible restent automatiquement disponibles au modèle."
@@ -210,7 +210,7 @@ else:
     else:
         st.caption("Aucune mesure additionnelle : seules l'histoire de la cible et les variables de calendrier seront utilisées.")
 
-st.markdown("### Étape 4 — Choisir le découpage temporel")
+st.markdown("### Étape 4 : Choisir le découpage temporel")
 split_mode = st.radio(
     "Partage des données",
     ["Automatique recommandé", "Personnalisé"],
