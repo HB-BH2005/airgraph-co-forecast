@@ -52,21 +52,21 @@ for label, key, pers in (("Apprentissage", "train", None), ("Validation", "valid
                  "contre la persistance": f"{s['gain_vs_persistance_pct']:+.0f} %" if pers else ""})
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.markdown(
-    "- La **persistance** répète la dernière valeur. Un modèle qui ne la bat pas ne sert à rien.\n"
+    "- La **persistance** répète la dernière valeur. Si le modèle ne fait pas mieux sur la validation, son avantage prédictif n’est pas démontré.\n"
     f"- L'écart entre apprentissage et validation est de **{m['ecart_validation_vs_train_pct']:+.0f} %**. "
     "Un grand écart veut dire que le modèle colle plus aux données vues qu'aux nouvelles, à garder en tête.\n"
     f"- Les parties validation et test comptent {t['rows_validation']} et {t['rows_test']} {'heures' if hourly else 'jours'}. "
-    "Avec peu de lignes, les scores bougent beaucoup d'un tirage à l'autre.\n"
+    "Ces scores décrivent cette période et doivent être confirmés sur d’autres périodes ou stations.\n"
     f"- La bande d'incertitude a une demi-largeur de {meta['intervals_half_width']['0.9']:.3g} {unit} à 90 %.")
 
 st.header("Et si une valeur manque ?")
 st.markdown(
-    "Le formulaire exige tout. Pour une valeur manquante, remplace-la par une valeur proche et plausible, "
-    "par exemple la moyenne des deux mesures voisines, mais la prévision y perd en fiabilité. "
-    "Si trop de valeurs manquent, mieux vaut attendre ou utiliser un fichier : le traitement par fichier "
-    "comble les petits trous automatiquement.")
+    "Le formulaire exige toutes les mesures requises. Si une mesure manque, ne la remplace pas par une valeur inventée : "
+    "récupère-la auprès d’une source fiable ou attends avant de calculer la prévision. "
+    "L’import d’un fichier sert à entraîner un modèle; il peut traiter certains petits trous selon les règles de préparation, mais ne "
+    "complète pas les valeurs manquantes du formulaire.")
 
-st.header("Limites")
+st.header("Limites et précautions")
 st.markdown(f"- {meta['limits']}\n"
             "- Le modèle ne connaît ni la météo à venir, ni les événements ponctuels : incendie, travaux, fête.\n"
             "- Il prévoit un seul pas de temps, pas les suivants.")
